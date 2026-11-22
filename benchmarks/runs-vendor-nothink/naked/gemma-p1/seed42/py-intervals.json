@@ -1,0 +1,40 @@
+{
+ "model": "gemma-p1",
+ "mode": "naked",
+ "seed": 42,
+ "question": "py-intervals",
+ "category": "python",
+ "first_pass": false,
+ "final_pass": false,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "seed": 42,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "reasoning_effort": "none",
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 108,
+ "seconds_total": 2.4,
+ "attempts": [
+  {
+   "tokens": 108,
+   "seconds": 2.4,
+   "tps": 44.87,
+   "finish_reason": "stop",
+   "hidden_pass": false,
+   "hidden_detail": "TypeError: 'list' object is not callable",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 0
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "model": "olala-p3",
+ "mode": "naked",
+ "seed": 42,
+ "question": "py-intervals",
+ "category": "python",
+ "first_pass": false,
+ "final_pass": false,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.8,
+  "top_p": 0.9,
+  "top_k": 40,
+  "seed": 42,
+  "chat_template_kwargs": {},
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "reasoning_effort": "disabled",
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 892,
+ "seconds_total": 9.2,
+ "attempts": [
+  {
+   "tokens": 892,
+   "seconds": 9.2,
+   "tps": 96.86,
+   "finish_reason": "stop",
+   "hidden_pass": false,
+   "hidden_detail": "SyntaxError: unterminated string literal (detected at line 11) (no code fence)",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 0
+  }
+ ]
+}

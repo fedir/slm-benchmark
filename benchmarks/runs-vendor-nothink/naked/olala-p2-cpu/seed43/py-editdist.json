@@ -1,0 +1,38 @@
+{
+ "model": "olala-p2-cpu",
+ "mode": "naked",
+ "seed": 43,
+ "question": "py-editdist",
+ "category": "python",
+ "first_pass": true,
+ "final_pass": true,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.8,
+  "top_p": 0.9,
+  "top_k": 40,
+  "seed": 43,
+  "chat_template_kwargs": {},
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "reasoning_effort": "disabled",
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 180,
+ "seconds_total": 3.2,
+ "attempts": [
+  {
+   "tokens": 180,
+   "seconds": 3.2,
+   "tps": 56.65,
+   "finish_reason": "stop",
+   "hidden_pass": true,
+   "hidden_detail": "tests passed",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 0
+  }
+ ]
+}

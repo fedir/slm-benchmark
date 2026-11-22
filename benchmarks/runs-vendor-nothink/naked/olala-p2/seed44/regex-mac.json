@@ -1,0 +1,38 @@
+{
+ "model": "olala-p2",
+ "mode": "naked",
+ "seed": 44,
+ "question": "regex-mac",
+ "category": "regex",
+ "first_pass": true,
+ "final_pass": true,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.8,
+  "top_p": 0.9,
+  "top_k": 40,
+  "seed": 44,
+  "chat_template_kwargs": {},
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "reasoning_effort": "disabled",
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 716,
+ "seconds_total": 7.4,
+ "attempts": [
+  {
+   "tokens": 716,
+   "seconds": 7.4,
+   "tps": 96.86,
+   "finish_reason": "stop",
+   "hidden_pass": true,
+   "hidden_detail": "regex '^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$'",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 0
+  }
+ ]
+}

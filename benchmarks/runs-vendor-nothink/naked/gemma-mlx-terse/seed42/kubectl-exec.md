@@ -1,0 +1,13 @@
+# gemma-mlx-terse / kubectl-exec / seed 42 / naked
+
+## Prompt
+
+Give the single kubectl command to run the command `ls /data` in the container `db` of the pod `db-0` in namespace `data`. Reply with ONLY the command in a code block.
+
+## Attempt 1: PASS (hidden: all parts present)
+
+- 177 tokens in 3.9s, finish: stop
+
+```bash
+kubectl exec -n data db-0 -c db -- ls /data
+```

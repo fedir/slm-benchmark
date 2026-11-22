@@ -1,0 +1,49 @@
+{
+ "model": "olala-7a1b-q6k",
+ "mode": "harness",
+ "seed": 42,
+ "question": "regex-date",
+ "category": "regex",
+ "first_pass": false,
+ "final_pass": true,
+ "retried": true,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.8,
+  "top_p": 0.9,
+  "top_k": 40,
+  "seed": 42,
+  "chat_template_kwargs": {},
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "reasoning_effort": "disabled",
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 2167,
+ "seconds_total": 24.2,
+ "attempts": [
+  {
+   "tokens": 2048,
+   "seconds": 20.6,
+   "tps": 99.6,
+   "finish_reason": "length",
+   "hidden_pass": false,
+   "hidden_detail": "regex '^(?P<year>\\\\d{4})-(?P<month>\\\\d{2})-(?P<day>\\\\d{2})$'; wrong on ['!2024-13-01', '!2024-00-10', '!2024-01-32', '!2024-01-00']",
+   "verifier_pass": false,
+   "verifier_feedback": "it matches these, which it must reject: ['2023-15-10', '2023-00-01', '2023-07-45', '2023-07-00']",
+   "reasoning_chars": 0
+  },
+  {
+   "tokens": 119,
+   "seconds": 3.6,
+   "tps": 32.8,
+   "finish_reason": "stop",
+   "hidden_pass": true,
+   "hidden_detail": "regex '^(?P<year>\\\\d{4})-(?P<month>0[1-9]|1[0-2])-(?P<day>0[1-9]|[12]\\\\d|3[01])$'",
+   "verifier_pass": true,
+   "verifier_feedback": "",
+   "reasoning_chars": 0
+  }
+ ]
+}

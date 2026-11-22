@@ -1,0 +1,39 @@
+{
+ "model": "gemma-mlx-terse",
+ "mode": "naked",
+ "seed": 42,
+ "question": "regex-ipv4",
+ "category": "regex",
+ "first_pass": false,
+ "final_pass": false,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "seed": 42,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 2047,
+ "seconds_total": 45.2,
+ "attempts": [
+  {
+   "tokens": 2047,
+   "seconds": 45.2,
+   "tps": 45.25,
+   "finish_reason": "length",
+   "hidden_pass": false,
+   "hidden_detail": "regex ''; wrong on ['192.168.1.1', '0.0.0.0', '255.255.255.255', '10.0.42.7']",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 4525
+  }
+ ]
+}

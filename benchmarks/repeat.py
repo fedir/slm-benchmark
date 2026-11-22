@@ -240,15 +240,33 @@ def verify(q, answer):
     return verify_kubectl(answer, PUBLIC[q["id"]].get("intent") if KUBECTL_SEMANTIC else None)
 
 # ---------------------------------------------------------------- running
+ORIG_PORT = base.PORT
+EXTERNAL_MODEL = None   # model id sent in requests when the server is external (LM Studio)
+LMS = os.path.expanduser("~/.lmstudio/bin/lms")
+
+class ExternalServer:
+    """A model served by an already running server (LM Studio): loaded here, unloaded on terminate()."""
+    def __init__(self, ext):
+        subprocess.run([LMS, "unload", "--all"], capture_output=True)
+        r = subprocess.run([LMS, "load", ext["model"], "-y", "--context-length", str(ext.get("ctx", 8192))], capture_output=True, text=True)
+        if r.returncode: raise SystemExit(f"lms load failed: {r.stderr or r.stdout}")
+    def terminate(self): subprocess.run([LMS, "unload", "--all"], capture_output=True)
+    def wait(self): pass
+
 def start_server(spec):
+    global SYSTEM, EXTERNAL_MODEL, RAW; SYSTEM = spec.get("system"); RAW = spec.get("raw")
+    ext = spec.get("external")
+    if ext:
+        base.PORT = ext["port"]; EXTERNAL_MODEL = ext["model"]
+        return ExternalServer(ext)
+    base.PORT = ORIG_PORT; EXTERNAL_MODEL = None
     try:
         urllib.request.urlopen(f"http://localhost:{base.PORT}/health", timeout=2)
         raise SystemExit(f"a server is already answering on port {base.PORT}: refusing to benchmark against an unknown model (stop it first: make stop-all)")
     except OSError: pass
-    global SYSTEM; SYSTEM = spec.get("system")
     env = dict(os.environ, LD_LIBRARY_PATH=base.BACKEND)
-    cmd = [f"{base.BACKEND}/llama-server", "-m", base.expand(spec["path"]), "-ngl", "0", "-t", "4",
-           "-c", "4096", "--port", str(base.PORT), "--no-webui"] + [base.expand(x) for x in spec["args"]]
+    cmd = [f"{base.BACKEND}/llama-server", "-m", base.expand(spec["path"]), *spec.get("hw", ["-ngl", "0", "-t", "4"]),
+           "-c", str(spec.get("ctx", 4096)), "--port", str(base.PORT), "--no-webui"] + [base.expand(x) for x in spec["args"]]
     srv = subprocess.Popen(cmd, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     for _ in range(180):
         try: urllib.request.urlopen(f"http://localhost:{base.PORT}/health", timeout=2); return srv
@@ -262,9 +280,22 @@ SYSTEM = None   # optional system prompt from models.json ("system"), set in sta
 def start_messages(q):
     return ([{"role": "system", "content": SYSTEM}] if SYSTEM else []) + [{"role": "user", "content": q["prompt"]}]
 
-def ask(messages, seed):
+RAW = None   # models.json "raw": {"grammar": GBNF, "prefill": text}: apply the chat template, then call /completion with a grammar
+
+def ask_raw(messages, seed):
+    """Constrained decoding: the chat endpoint rejects bare output for Olala, so render the template and use /completion."""
     t0 = time.time()
-    d = base.post({"messages": messages, **base.PARAMS, **SAMPLE, "seed": seed, "cache_prompt": False})
+    p = {**base.PARAMS, **SAMPLE}
+    prompt = base.post_path("/apply-template", {"messages": messages, **{k: p[k] for k in ("reasoning_effort",) if k in p}})["prompt"] + RAW.get("prefill", "")
+    body = {"prompt": prompt, "n_predict": p["max_tokens"], "seed": seed, "cache_prompt": False, "grammar": RAW["grammar"],
+            **{k: p[k] for k in ("temperature", "top_p", "top_k", "min_p", "repeat_penalty", "presence_penalty") if k in p}}
+    d = base.post_path("/completion", body)
+    return d["content"], d["tokens_predicted"], time.time() - t0, "length" if d.get("stop_type") == "limit" else "stop", 0
+
+def ask(messages, seed):
+    if RAW: return ask_raw(messages, seed)
+    t0 = time.time()
+    d = base.post({"messages": messages, **base.PARAMS, **SAMPLE, "seed": seed, "cache_prompt": False, **({"model": EXTERNAL_MODEL} if EXTERNAL_MODEL else {})})
     dt = time.time() - t0
     m, n = d["choices"][0]["message"], d["usage"]["completion_tokens"]
     return (m.get("content") or ""), n, dt, d["choices"][0]["finish_reason"], len(m.get("reasoning_content") or "")
@@ -340,11 +371,9 @@ def run_resample(name, seed, q, retries):
     return meta
 
 def conditions():
-    mi = dict(l.split(":")[0:2] for l in open("/proc/meminfo").read().splitlines())
-    kb = lambda k: int(mi[k].split()[0]) // 1024
-    return {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "sampling_profile": PROFILE, "sampling": {**base.PARAMS, **SAMPLE}, "mem_available_mb": kb("MemAvailable"),
-            "swap_used_mb": kb("SwapTotal") - kb("SwapFree"), "loadavg_1m": round(os.getloadavg()[0], 2),
-            "uptime_min": round(float(open("/proc/uptime").read().split()[0]) / 60)}
+    mem, swap, up = base.machine_state()
+    return {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "sampling_profile": PROFILE, "sampling": {**base.PARAMS, **SAMPLE}, "mem_available_mb": mem,
+            "swap_used_mb": swap, "loadavg_1m": round(os.getloadavg()[0], 2), "uptime_min": up}
 
 def run_batch(a):
     models = json.load(open(f"{HERE}/models.json"))

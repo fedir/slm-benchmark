@@ -1,0 +1,38 @@
+{
+ "model": "olala-p2",
+ "mode": "naked",
+ "seed": 42,
+ "question": "sh-rename-ext",
+ "category": "shell",
+ "first_pass": false,
+ "final_pass": false,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.8,
+  "top_p": 0.9,
+  "top_k": 40,
+  "seed": 42,
+  "chat_template_kwargs": {},
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "reasoning_effort": "disabled",
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 11,
+ "seconds_total": 0.5,
+ "attempts": [
+  {
+   "tokens": 11,
+   "seconds": 0.5,
+   "tps": 22.98,
+   "finish_reason": "stop",
+   "hidden_pass": false,
+   "hidden_detail": "output ['a.txt', 'b.txt', 'c.txt', 'notes.bak'], expected ['a.md', 'b.md', 'c.md', 'notes.bak']",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 0
+  }
+ ]
+}

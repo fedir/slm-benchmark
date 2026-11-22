@@ -141,5 +141,559 @@
    "off"
   ],
   "system": "You are a terse expert. Give the shortest correct solution as one code block. Never explain, never add tests, comments or usage examples."
+ },
+ "olala-7a1b-q6k": {
+  "path": "{MODELS_DIR}/OVHaiLLM/Olala-v1.0-mini-7A1B-GGUF/Olala-v1.0-mini-7A1B-q6_k.gguf",
+  "hw": ["-ngl", "99"],
+  "ctx": 16384,
+  "args": ["-fa", "1", "-np", "1"],
+  "sampling": {
+   "vendor": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 8192,
+    "reasoning_effort": "medium",
+    "chat_template_kwargs": {}
+   },
+   "vendor-nothink": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 2048,
+    "reasoning_effort": "disabled",
+    "chat_template_kwargs": {}
+   }
+  }
+ },
+ "olala-7a1b-q6k-terse": {
+  "path": "{MODELS_DIR}/OVHaiLLM/Olala-v1.0-mini-7A1B-GGUF/Olala-v1.0-mini-7A1B-q6_k.gguf",
+  "hw": [
+   "-ngl",
+   "99"
+  ],
+  "ctx": 16384,
+  "args": [
+   "-fa",
+   "1",
+   "-np",
+   "1"
+  ],
+  "sampling": {
+   "vendor": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 8192,
+    "reasoning_effort": "medium",
+    "chat_template_kwargs": {}
+   },
+   "vendor-nothink": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 2048,
+    "reasoning_effort": "disabled",
+    "chat_template_kwargs": {}
+   }
+  },
+  "system": "You are an expert. Be concise. Answer only with code, no explanation."
+ },
+ "ornith-mlx": {
+  "external": {
+   "port": 1234,
+   "model": "ornith-1.5-9b-mlx"
+  },
+  "sampling": {
+   "vendor-nothink": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 2048,
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   }
+  }
+ },
+ "gemma-mlx": {
+  "external": {
+   "port": 1234,
+   "model": "google/gemma-4-e4b"
+  },
+  "sampling": {
+   "vendor-nothink": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 2048,
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   }
+  }
+ },
+ "ornith-mlx-terse": {
+  "external": {
+   "port": 1234,
+   "model": "ornith-1.5-9b-mlx"
+  },
+  "sampling": {
+   "vendor-nothink": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 2048,
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   }
+  },
+  "system": "You are an expert. Be concise. Answer only with code, no explanation."
+ },
+ "gemma-mlx-terse": {
+  "external": {
+   "port": 1234,
+   "model": "google/gemma-4-e4b"
+  },
+  "sampling": {
+   "vendor-nothink": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 2048,
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   }
+  },
+  "system": "You are an expert. Be concise. Answer only with code, no explanation."
+ },
+ "olala-p1": {
+  "path": "{MODELS_DIR}/OVHaiLLM/Olala-v1.0-mini-7A1B-GGUF/Olala-v1.0-mini-7A1B-q6_k.gguf",
+  "hw": [
+   "-ngl",
+   "99"
+  ],
+  "ctx": 16384,
+  "args": [
+   "-fa",
+   "1",
+   "-np",
+   "1"
+  ],
+  "sampling": {
+   "vendor": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 8192,
+    "reasoning_effort": "medium",
+    "chat_template_kwargs": {}
+   },
+   "vendor-nothink": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 2048,
+    "reasoning_effort": "disabled",
+    "chat_template_kwargs": {}
+   }
+  },
+  "system": "You are a terse expert. Give the shortest correct solution as one code block. Never explain, never add tests, comments or usage examples."
+ },
+ "olala-p2": {
+  "path": "{MODELS_DIR}/OVHaiLLM/Olala-v1.0-mini-7A1B-GGUF/Olala-v1.0-mini-7A1B-q6_k.gguf",
+  "hw": [
+   "-ngl",
+   "99"
+  ],
+  "ctx": 16384,
+  "args": [
+   "-fa",
+   "1",
+   "-np",
+   "1"
+  ],
+  "sampling": {
+   "vendor": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 8192,
+    "reasoning_effort": "medium",
+    "chat_template_kwargs": {}
+   },
+   "vendor-nothink": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 2048,
+    "reasoning_effort": "disabled",
+    "chat_template_kwargs": {}
+   }
+  },
+  "system": "Reply with exactly one code block and nothing else. Shortest correct code. No prose, comments, docstrings, type hints, tests or examples."
+ },
+ "olala-p3": {
+  "path": "{MODELS_DIR}/OVHaiLLM/Olala-v1.0-mini-7A1B-GGUF/Olala-v1.0-mini-7A1B-q6_k.gguf",
+  "hw": [
+   "-ngl",
+   "99"
+  ],
+  "ctx": 16384,
+  "args": [
+   "-fa",
+   "1",
+   "-np",
+   "1"
+  ],
+  "sampling": {
+   "vendor": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 8192,
+    "reasoning_effort": "medium",
+    "chat_template_kwargs": {}
+   },
+   "vendor-nothink": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 2048,
+    "reasoning_effort": "disabled",
+    "chat_template_kwargs": {}
+   }
+  },
+  "system": "Code only. Shortest correct solution. No comments, no explanation."
+ },
+ "ornith-p1": {
+  "external": {
+   "port": 1234,
+   "model": "ornith-1.5-9b-mlx"
+  },
+  "sampling": {
+   "vendor-nothink": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 2048,
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   }
+  },
+  "system": "You are a terse expert. Give the shortest correct solution as one code block. Never explain, never add tests, comments or usage examples."
+ },
+ "ornith-p2": {
+  "external": {
+   "port": 1234,
+   "model": "ornith-1.5-9b-mlx"
+  },
+  "sampling": {
+   "vendor-nothink": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 2048,
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   }
+  },
+  "system": "Reply with exactly one code block and nothing else. Shortest correct code. No prose, comments, docstrings, type hints, tests or examples."
+ },
+ "ornith-p3": {
+  "external": {
+   "port": 1234,
+   "model": "ornith-1.5-9b-mlx"
+  },
+  "sampling": {
+   "vendor-nothink": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 2048,
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   }
+  },
+  "system": "Code only. Shortest correct solution. No comments, no explanation."
+ },
+ "gemma-p1": {
+  "external": {
+   "port": 1234,
+   "model": "google/gemma-4-e4b"
+  },
+  "sampling": {
+   "vendor-nothink": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 2048,
+    "reasoning_effort": "none"
+   }
+  },
+  "system": "You are a terse expert. Give the shortest correct solution as one code block. Never explain, never add tests, comments or usage examples."
+ },
+ "gemma-p2": {
+  "external": {
+   "port": 1234,
+   "model": "google/gemma-4-e4b"
+  },
+  "sampling": {
+   "vendor-nothink": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 2048,
+    "reasoning_effort": "none"
+   }
+  },
+  "system": "Reply with exactly one code block and nothing else. Shortest correct code. No prose, comments, docstrings, type hints, tests or examples."
+ },
+ "gemma-p3": {
+  "external": {
+   "port": 1234,
+   "model": "google/gemma-4-e4b"
+  },
+  "sampling": {
+   "vendor-nothink": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 2048,
+    "reasoning_effort": "none"
+   }
+  },
+  "system": "Code only. Shortest correct solution. No comments, no explanation."
+ },
+ "olala-p2-cpu": {
+  "path": "{MODELS_DIR}/OVHaiLLM/Olala-v1.0-mini-7A1B-GGUF/Olala-v1.0-mini-7A1B-q6_k.gguf",
+  "hw": [
+   "-ngl",
+   "0",
+   "-t",
+   "8"
+  ],
+  "ctx": 16384,
+  "args": [
+   "-fa",
+   "1",
+   "-np",
+   "1"
+  ],
+  "sampling": {
+   "vendor": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 8192,
+    "reasoning_effort": "medium",
+    "chat_template_kwargs": {}
+   },
+   "vendor-nothink": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 2048,
+    "reasoning_effort": "disabled",
+    "chat_template_kwargs": {}
+   }
+  },
+  "system": "Reply with exactly one code block and nothing else. Shortest correct code. No prose, comments, docstrings, type hints, tests or examples."
+ },
+ "olala-p2-grammar": {
+  "path": "{MODELS_DIR}/OVHaiLLM/Olala-v1.0-mini-7A1B-GGUF/Olala-v1.0-mini-7A1B-q6_k.gguf",
+  "hw": [
+   "-ngl",
+   "99"
+  ],
+  "ctx": 16384,
+  "args": [
+   "-fa",
+   "1",
+   "-np",
+   "1"
+  ],
+  "sampling": {
+   "vendor": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 8192,
+    "reasoning_effort": "medium",
+    "chat_template_kwargs": {}
+   },
+   "vendor-nothink": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 2048,
+    "reasoning_effort": "disabled",
+    "chat_template_kwargs": {}
+   }
+  },
+  "system": "Reply with exactly one code block and nothing else. Shortest correct code. No prose, comments, docstrings, type hints, tests or examples.",
+  "raw": {
+   "grammar": "root ::= \"```\" [a-z]* \"\\n\" [^`]+ \"```\"",
+   "prefill": "<|channel_start|>final<|content|>"
+  }
+ },
+ "olala-p2-q8safe": {
+  "path": "{MODELS_DIR}/OVHaiLLM/Olala-v1.0-mini-7A1B-GGUF/Olala-v1.0-mini-7A1B-q8_0-safe2.gguf",
+  "hw": [
+   "-ngl",
+   "99"
+  ],
+  "ctx": 16384,
+  "args": [
+   "-fa",
+   "1",
+   "-np",
+   "1"
+  ],
+  "sampling": {
+   "vendor": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 8192,
+    "reasoning_effort": "medium",
+    "chat_template_kwargs": {}
+   },
+   "vendor-nothink": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 2048,
+    "reasoning_effort": "disabled",
+    "chat_template_kwargs": {}
+   }
+  },
+  "system": "Reply with exactly one code block and nothing else. Shortest correct code. No prose, comments, docstrings, type hints, tests or examples."
+ },
+ "olala-p2-q8safe-grammar": {
+  "path": "{MODELS_DIR}/OVHaiLLM/Olala-v1.0-mini-7A1B-GGUF/Olala-v1.0-mini-7A1B-q8_0-safe2.gguf",
+  "hw": [
+   "-ngl",
+   "99"
+  ],
+  "ctx": 16384,
+  "args": [
+   "-fa",
+   "1",
+   "-np",
+   "1"
+  ],
+  "sampling": {
+   "vendor": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 8192,
+    "reasoning_effort": "medium",
+    "chat_template_kwargs": {}
+   },
+   "vendor-nothink": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "max_tokens": 2048,
+    "reasoning_effort": "disabled",
+    "chat_template_kwargs": {}
+   }
+  },
+  "system": "Reply with exactly one code block and nothing else. Shortest correct code. No prose, comments, docstrings, type hints, tests or examples.",
+  "raw": {
+   "grammar": "root ::= \"```\" [a-z]* \"\\n\" [^`]+ \"```\"",
+   "prefill": "<|channel_start|>final<|content|>"
+  }
  }
 }

@@ -1,0 +1,38 @@
+{
+ "model": "olala-p2-grammar",
+ "mode": "naked",
+ "seed": 44,
+ "question": "regex-time24",
+ "category": "regex",
+ "first_pass": false,
+ "final_pass": false,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.8,
+  "top_p": 0.9,
+  "top_k": 40,
+  "seed": 44,
+  "chat_template_kwargs": {},
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "reasoning_effort": "disabled",
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 27,
+ "seconds_total": 0.6,
+ "attempts": [
+  {
+   "tokens": 27,
+   "seconds": 0.6,
+   "tps": 42.67,
+   "finish_reason": "stop",
+   "hidden_pass": false,
+   "hidden_detail": "regex '^([01]\\\\d|2[0-4]):[0-5]\\\\d$'; wrong on ['!24:00']",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 0
+  }
+ ]
+}

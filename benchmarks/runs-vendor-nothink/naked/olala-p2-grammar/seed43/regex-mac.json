@@ -1,0 +1,38 @@
+{
+ "model": "olala-p2-grammar",
+ "mode": "naked",
+ "seed": 43,
+ "question": "regex-mac",
+ "category": "regex",
+ "first_pass": false,
+ "final_pass": false,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.8,
+  "top_p": 0.9,
+  "top_k": 40,
+  "seed": 43,
+  "chat_template_kwargs": {},
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "reasoning_effort": "disabled",
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 32,
+ "seconds_total": 0.7,
+ "attempts": [
+  {
+   "tokens": 32,
+   "seconds": 0.7,
+   "tps": 47.62,
+   "finish_reason": "stop",
+   "hidden_pass": false,
+   "hidden_detail": "regex '^([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}$'; wrong on ['!00-1A-2b-3C-4d-5E']",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 0
+  }
+ ]
+}

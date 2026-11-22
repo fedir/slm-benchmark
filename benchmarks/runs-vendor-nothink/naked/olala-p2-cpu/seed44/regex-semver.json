@@ -1,0 +1,38 @@
+{
+ "model": "olala-p2-cpu",
+ "mode": "naked",
+ "seed": 44,
+ "question": "regex-semver",
+ "category": "regex",
+ "first_pass": false,
+ "final_pass": false,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.8,
+  "top_p": 0.9,
+  "top_k": 40,
+  "seed": 44,
+  "chat_template_kwargs": {},
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "reasoning_effort": "disabled",
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 1784,
+ "seconds_total": 23.0,
+ "attempts": [
+  {
+   "tokens": 1784,
+   "seconds": 23.0,
+   "tps": 77.61,
+   "finish_reason": "stop",
+   "hidden_pass": false,
+   "hidden_detail": "regex '^([1-9]\\\\d*\\\\.?){2}\\\\d+$'; wrong on ['0.0.0', '100.0.1', '!1.2.03']",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 0
+  }
+ ]
+}

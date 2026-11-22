@@ -1,0 +1,38 @@
+{
+ "model": "olala-7a1b-q6k-terse",
+ "mode": "naked",
+ "seed": 42,
+ "question": "sql-monthly",
+ "category": "sql",
+ "first_pass": false,
+ "final_pass": false,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.8,
+  "top_p": 0.9,
+  "top_k": 40,
+  "seed": 42,
+  "chat_template_kwargs": {},
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "reasoning_effort": "disabled",
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 920,
+ "seconds_total": 9.3,
+ "attempts": [
+  {
+   "tokens": 920,
+   "seconds": 9.3,
+   "tps": 98.68,
+   "finish_reason": "stop",
+   "hidden_pass": false,
+   "hidden_detail": "the query fails: OperationalError: near \"HAVING\": syntax error",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 0
+  }
+ ]
+}

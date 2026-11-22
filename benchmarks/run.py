@@ -39,12 +39,30 @@ BACKEND = _BACKENDS[-1]
 def expand(p):
     """Resolve {MODELS_DIR} and ~ in a path or argument taken from models.json."""
     return os.path.expanduser(p.replace("{MODELS_DIR}", MODELS_DIR))
+def machine_state():
+    """(mem_available_mb, swap_used_mb, uptime_min): from /proc on Linux, vm_stat/sysctl on macOS."""
+    if sys.platform == "darwin":
+        out = lambda *c: subprocess.run(c, capture_output=True, text=True).stdout
+        vm = out("vm_stat"); page = int(re.search(r"page size of (\d+)", vm).group(1))
+        pages = lambda k: int(re.search(rf"{k}:\s+(\d+)", vm).group(1))
+        avail = (pages("Pages free") + pages("Pages inactive") + pages("Pages speculative") + pages("Pages purgeable")) * page // 2**20
+        swap = int(float(re.search(r"used = ([\d.,]+)M", out("sysctl", "-n", "vm.swapusage")).group(1).replace(",", ".")))
+        boot = int(re.search(r"sec = (\d+)", out("sysctl", "-n", "kern.boottime")).group(1))
+        return avail, swap, round((time.time() - boot) / 60)
+    mi = dict(l.split(":")[0:2] for l in open("/proc/meminfo").read().splitlines())
+    kb = lambda k: int(mi[k].split()[0]) // 1024
+    return kb("MemAvailable"), kb("SwapTotal") - kb("SwapFree"), round(float(open("/proc/uptime").read().split()[0]) / 60)
+
 PARAMS = {"max_tokens": 512, "temperature": 0.6, "top_p": 0.95, "top_k": 20, "seed": 42,
           "chat_template_kwargs": {"enable_thinking": False}}
 
 def post(body):
     r = urllib.request.Request(f"http://localhost:{PORT}/v1/chat/completions", json.dumps(body).encode(),
                                {"Content-Type": "application/json"})
+    return json.load(urllib.request.urlopen(r, timeout=1800))
+
+def post_path(path, body):
+    r = urllib.request.Request(f"http://localhost:{PORT}{path}", json.dumps(body).encode(), {"Content-Type": "application/json"})
     return json.load(urllib.request.urlopen(r, timeout=1800))
 
 def code_blocks(text):
@@ -81,6 +99,13 @@ def sh_run(files, cmd, post=None, timeout=10):
     with tempfile.TemporaryDirectory() as d:
         for n, t in files.items(): open(os.path.join(d, n), "w").write(t)
         def sandbox(script):
+            if sys.platform == "darwin":      # no bwrap: sandbox-exec denies network and any write outside the fixture directory
+                real = os.path.realpath(d)
+                prof = f'(version 1)(allow default)(deny network*)(deny file-write*)(allow file-write* (subpath "{real}") (literal "/dev/null"))'
+                gnu = "/opt/homebrew/opt/coreutils/libexec/gnubin"
+                return subprocess.run(["sandbox-exec", "-p", prof, "bash", "-c", script], cwd=real,
+                                      capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL,
+                                      env={"PATH": (gnu + ":" if os.path.isdir(gnu) else "") + "/usr/bin:/bin", "LC_ALL": "C", "HOME": real})
             return subprocess.run(["bwrap", "--unshare-all", "--ro-bind", "/", "/", "--tmpfs", "/home", "--tmpfs", "/tmp", "--dev", "/dev",
                                    "--proc", "/proc", "--bind", d, "/tmp/work", "--chdir", "/tmp/work", "bash", "-c", script],
                                   capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL,
@@ -149,8 +174,8 @@ def run_model(name, spec, questions, force):
         print(f"[{name}] nothing to do"); return
     os.makedirs(f"{RES}/{name}", exist_ok=True)
     env = dict(os.environ, LD_LIBRARY_PATH=BACKEND)
-    cmd = [f"{BACKEND}/llama-server", "-m", expand(spec["path"]), "-ngl", "0", "-t", "4",
-           "-c", "4096", "--port", str(PORT), "--no-webui"] + [expand(x) for x in spec["args"]]
+    cmd = [f"{BACKEND}/llama-server", "-m", expand(spec["path"]), *spec.get("hw", ["-ngl", "0", "-t", "4"]),
+           "-c", str(spec.get("ctx", 4096)), "--port", str(PORT), "--no-webui"] + [expand(x) for x in spec["args"]]
     srv = subprocess.Popen(cmd, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         for _ in range(180):

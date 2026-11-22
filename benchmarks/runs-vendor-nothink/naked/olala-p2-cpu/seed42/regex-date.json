@@ -1,0 +1,38 @@
+{
+ "model": "olala-p2-cpu",
+ "mode": "naked",
+ "seed": 42,
+ "question": "regex-date",
+ "category": "regex",
+ "first_pass": false,
+ "final_pass": false,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.8,
+  "top_p": 0.9,
+  "top_k": 40,
+  "seed": 42,
+  "chat_template_kwargs": {},
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "reasoning_effort": "disabled",
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 378,
+ "seconds_total": 5.3,
+ "attempts": [
+  {
+   "tokens": 378,
+   "seconds": 5.3,
+   "tps": 71.77,
+   "finish_reason": "stop",
+   "hidden_pass": false,
+   "hidden_detail": "regex \"import re\\nprint(re.compile(r'^\\\\d{4}-\\\\d{2}-\\\\d{2}$').match)\\nimport re\\nprint(re.compile(r'^\\\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$').match) No explanation just regex. Wait but they want a single regex in code block. Should be r'^\\\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$' but need to ensure it matches fullformat. Or simpler: r'^\\\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'? Wait they require month 01-12, day 01-31. So month: [01][0-9] or [12]? Actually (0[1-9]|1[0-2]) - that's correct for month 01 to 12. Day: (0[1-9]|[12][0-9]|3[01]) - covers 01-31. So regex: r'^\\\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'. Yes.\"; wrong on ['2024-02-29', '1999-12-31', '2000-01-01']",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 0
+  }
+ ]
+}

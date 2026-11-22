@@ -1,0 +1,39 @@
+{
+ "model": "ornith-mlx-terse",
+ "mode": "naked",
+ "seed": 42,
+ "question": "regex-date",
+ "category": "regex",
+ "first_pass": false,
+ "final_pass": false,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "seed": 42,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 52,
+ "seconds_total": 1.4,
+ "attempts": [
+  {
+   "tokens": 52,
+   "seconds": 1.4,
+   "tps": 36.01,
+   "finish_reason": "stop",
+   "hidden_pass": false,
+   "hidden_detail": "regex '^(?:(?:19|20)\\\\\\\\d\\\\\\\\d)-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\\\\\\\d|3[01])$'; wrong on ['2024-02-29', '1999-12-31', '2000-01-01']",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 0
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "time": "2026-11-22 21:48:05",
+ "sampling_profile": "vendor-nothink",
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.8,
+  "top_p": 0.9,
+  "top_k": 40,
+  "seed": 42,
+  "chat_template_kwargs": {},
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "reasoning_effort": "disabled"
+ },
+ "mem_available_mb": 14862,
+ "swap_used_mb": 29849,
+ "loadavg_1m": 3.51,
+ "uptime_min": 26729
+}

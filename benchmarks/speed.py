@@ -70,10 +70,9 @@ def measure(name, path, args, hw, reps):
         else: return {"name": name, "error": "server did not become healthy"}
         request()                                         # warm-up (page cache, kernels), discarded
         runs = [request() for _ in range(reps)]
-        mi = dict(l.split(":")[0:2] for l in open("/proc/meminfo").read().splitlines())
+        mem, swap, _ = base.machine_state()
         return {"name": name, "file_gb": round(os.path.getsize(path) / 1e9, 2), "args": args, "hw": hw, "runs": runs,
-                "swap_used_mb": (int(mi["SwapTotal"].split()[0]) - int(mi["SwapFree"].split()[0])) // 1024,
-                "mem_available_mb": int(mi["MemAvailable"].split()[0]) // 1024, "loadavg_before": round(os.getloadavg()[0], 2)}
+                "swap_used_mb": swap, "mem_available_mb": mem, "loadavg_before": round(os.getloadavg()[0], 2)}
     finally:
         srv.terminate(); srv.wait()
 

@@ -1,0 +1,40 @@
+{
+ "model": "gemma-p3",
+ "mode": "naked",
+ "seed": 42,
+ "question": "kubectl-exec",
+ "category": "kubectl",
+ "first_pass": false,
+ "final_pass": false,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "seed": 42,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "reasoning_effort": "none",
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 18,
+ "seconds_total": 0.5,
+ "attempts": [
+  {
+   "tokens": 18,
+   "seconds": 0.5,
+   "tps": 39.01,
+   "finish_reason": "stop",
+   "hidden_pass": false,
+   "hidden_detail": "missing ['-c[ =]?db\\\\b']",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 0
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+# olala-p1 / regex-semver / seed 42 / naked
+
+## Prompt
+
+Write a single regular expression (Python `re` syntax, to be used with re.fullmatch) that matches a version `MAJOR.MINOR.PATCH` where each part is a non-negative integer without leading zeros (so `0` is allowed, `01` is not). Reply with ONLY the regex in a code block, no explanation.
+
+## Attempt 1: FAIL (hidden: invalid regex "import re\nregex = r'^(?!0)(?:1|2|3|4|5|6|7|8|9)(?:\\d{1,})(?:\\.)(?:1|2|3|4|5|6|7|8|9)(?:\\d{1,})(?:\\.)(?:1|2|3|4|5|6|7|8|9)$' \n\nWait, but that's not correct for non-leading zeros. Let's think. The correct pattern is: major part: can't be zero leading (so at least one digit, not zero) but can be zero? The problem says each part is a non-negative integer without leading zeros, so 0 is allowed, but 01 not allowed. So major part can be '0', or '10', etc. But leading zeros not allowed. So pattern for each number: optional '0' is allowed but not as part of leading zeros. So a valid major part is either: '0' or a non-zero number without leading zeros. So in regex: for major: ^(?:0|[1-9][0-9]*)(?=[^0])? No, not needed. We can do: ^0$ or ^[1-9]\\d*$ but also allow 0. So major: either '0' or a sequence of digits starting with non-zero. So: r'(0|[1-9]\\d*)' for major. Similarly for minor and patch. But they must be separated by '.' and there must be exactly three parts. So full pattern: major: (0|[1-9]\\d*), minor: (0|[1-9]\\d*), patch: (0|[1-9]\\d*). So combined: ^0$ or ^[1-9]\\d*$ etc. But how to combine with regex: ^0$ or ^[1-9]\\d*$? For major: (0|[1-9][0-9]*) where [1-9][0-9]* means starts with 1-9 then any digits. That allows 0 as well. So major: (0|[1-9][0-9]*). Minor and patch similar. So full pattern: ^(?:0|[1-9]\\d*)(?:\\.)(?:0|[1-9]\\d*)(?:\\.)(?:0|[1-9]\\d*)$ but with non-leading zeros meaning no part can be '01' etc. So the pattern is: major: 0 or [1-9][0-9]*, minor: same, patch same. So final regex: r'^(0|[1-9]\\d*)(\\.(?:0|[1-9]\\d*)){2}$' but that's not right because need exactly one dot? Actually pattern should be major.minor.patch, so three parts separated by dots. So major part: (0|[1-9]\\d*), minor part: (0|[1-9]\\d*), patch part: (0|[1-9]\\d*). So: r'^(0|[1-9]\\d*)(\\.(?:0|[1-9]\\d*))\\.?(?:\\d{0})$' no.\n\nBetter to write: ^0$ for major, then minor and patch. So overall: r'^(0|[1-9]\\d*)(\\.(0|[1-9]\\d*))\\. (?:0|[1-9]\\d*)$'? That's messy.\n\nSimplify: major: 0 or starts with non-zero followed by digits (0-9)*. minor: same. patch: same. So regex: r'^(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*)){2}$' This will match major.minor.patch where each part is non-negative integer without leading zeros. The non-leading zeros: 0 allowed, 10 allowed but 01 not.\n\nBut check: '0.0.0' is allowed? Yes. '01.02.03' not allowed because first part is 01 (leading zero). So pattern: major part: (0| [1-9][0-9]* ) - this includes 0 or starts with 1-9 then digits. That's okay. Minor and patch same.\n\nSo full regex: r'^(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*)){2}$'\n\nTest: '1.2.3' -> ok. '0.1.2' ok. '01.2.3' no because first part 01 has leading zero. '0.10.01' first part is 0 (ok), but second part 10 ok, third part 01 has leading zero -> invalid. The regex will reject third part because 01 not allowed. So fine.\n\nThus final answer: r'^(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*)){2}$' \n\nWait that is not correct for patch: patch part is (0|[1-9][0-9]*)? Then patch part: . patch: must be same pattern. So patch part: \\.(0|[1-9][0-9]*))? Then repeated? Actually (0|[1-9][0-9]*)? is for each. Then the three parts separated by . So: major part: (0|[1-9][0-9]*). Then . minor: (0|[1-9][0-9]*)? then . patch: (0|[1-9][0-9]*). But need exactly one dot between major and minor and between minor and patch? Actually major.minor.patch is three parts separated by two dots. So regex: ^ (major part) (\\. minor part) (\\. patch part) $ with two . between parts.\n\nSo overall: ^ ( (0|[1-9][0-9]*)) (\\. (0|[1-9][0-9]*)) \\. (0|[1-9][0-9]*))? That's three parts. So: r'^(0|[1-9]\\d*)(\\.(0|[1-9]\\d*)){2}$'\n\nYes, because two dot pairs? Actually: (0|[1-9][0-9]*) for major. Then \\. (0|[1-9][0-9]*) for minor. Then \\. (0|[1-9][0-9]*) for patch. So total: ^ (0|[1-9][0-9]*) (\\. (0|[1-9][0-9]*))? (\\. (0|[1-9][0-9]*))? No that's wrong. Let's break:\n\nMajor: (0|[1-9][0-9]*)\nMinor: (0|[1-9][0-9]*)\nPatch: (0|[1-9][0-9]*)\n\nSo combined: ^ (Major part) \\. (Minor part) \\. (Patch part)$\n\nBut regex doesn't allow variable number of dots? So we have: ^ (Major part) (\\. Minor) (\\. Patch)$? So: ^ (0|[1-9][0-9]*) (\\. (0|[1-9][0-9]*)) (\\. (0|[1-9][0-9]*)) $ but that's 3 parts.\n\nThus: ^ (0|[1-9][0-9]*) (\\. (0|[1-9][0-9]*)) (\\. (0|[1-9][0-9]*)) $?\n\nBut the minor and patch parts must also have same pattern. So: r'^(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))(?:\\.(0|[1-9][0-9]*))$' but that's redundant. Better: r'^((0|[1-9][0-9]*))\\.((0|[1-9][0-9]*))\\.((0|[1-9][0-9]*))$'? That's 3 groups of major/minor/patch.\n\nBut we can simplify: r'^(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*)){2}$'? That uses two dots? No: if we have major part then a . then minor part then . then patch part, that is 3 dots? Actually major.minor.patch: one dot between major and minor, one between minor and patch. So regex: ^major_part \\. minor_part \\. patch_part$.\n\nThus: major_part: (0|[1-9][0-9]*). minor_part: (0|[1-9][0-9]*). patch_part: (0|[1-9][0-9]*).\n\nSo combined: r'^ (0|[1-9][0-9]*) \\. (0|[1-9][0-9]*) \\. (0|[1-9][0-9]*) $'\n\nBut in regex: ^ (0|[1-9][0-9]*) (\\. (0|[1-9][0-9]*)) (\\. (0|[1-9][0-9]*)) $? That is three parts separated by two dots? No it's three groups: major part, minor part, patch part. So:\n\nr'^(0|[1-9]\\d*)(\\.(0|[1-9]\\d*))(?:\\. (0|[1-": nothing to repeat at position 1134 (line 4, column 1009))
+
+- 2048 tokens in 20.2s, finish: length
+
+import re
+regex = r'^(?!0)(?:1|2|3|4|5|6|7|8|9)(?:\d{1,})(?:\.)(?:1|2|3|4|5|6|7|8|9)(?:\d{1,})(?:\.)(?:1|2|3|4|5|6|7|8|9)$' 
+
+Wait, but that's not correct for non-leading zeros. Let's think. The correct pattern is: major part: can't be zero leading (so at least one digit, not zero) but can be zero? The problem says each part is a non-negative integer without leading zeros, so 0 is allowed, but 01 not allowed. So major part can be '0', or '10', etc. But leading zeros not allowed. So pattern for each number: optional '0' is allowed but not as part of leading zeros. So a valid major part is either: '0' or a non-zero number without leading zeros. So in regex: for major: ^(?:0|[1-9][0-9]*)(?=[^0])? No, not needed. We can do: ^0$ or ^[1-9]\d*$ but also allow 0. So major: either '0' or a sequence of digits starting with non-zero. So: r'(0|[1-9]\d*)' for major. Similarly for minor and patch. But they must be separated by '.' and there must be exactly three parts. So full pattern: major: (0|[1-9]\d*), minor: (0|[1-9]\d*), patch: (0|[1-9]\d*). So combined: ^0$ or ^[1-9]\d*$ etc. But how to combine with regex: ^0$ or ^[1-9]\d*$? For major: (0|[1-9][0-9]*) where [1-9][0-9]* means starts with 1-9 then any digits. That allows 0 as well. So major: (0|[1-9][0-9]*). Minor and patch similar. So full pattern: ^(?:0|[1-9]\d*)(?:\.)(?:0|[1-9]\d*)(?:\.)(?:0|[1-9]\d*)$ but with non-leading zeros meaning no part can be '01' etc. So the pattern is: major: 0 or [1-9][0-9]*, minor: same, patch same. So final regex: r'^(0|[1-9]\d*)(\.(?:0|[1-9]\d*)){2}$' but that's not right because need exactly one dot? Actually pattern should be major.minor.patch, so three parts separated by dots. So major part: (0|[1-9]\d*), minor part: (0|[1-9]\d*), patch part: (0|[1-9]\d*). So: r'^(0|[1-9]\d*)(\.(?:0|[1-9]\d*))\.?(?:\d{0})$' no.
+
+Better to write: ^0$ for major, then minor and patch. So overall: r'^(0|[1-9]\d*)(\.(0|[1-9]\d*))\. (?:0|[1-9]\d*)$'? That's messy.
+
+Simplify: major: 0 or starts with non-zero followed by digits (0-9)*. minor: same. patch: same. So regex: r'^(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}$' This will match major.minor.patch where each part is non-negative integer without leading zeros. The non-leading zeros: 0 allowed, 10 allowed but 01 not.
+
+But check: '0.0.0' is allowed? Yes. '01.02.03' not allowed because first part is 01 (leading zero). So pattern: major part: (0| [1-9][0-9]* ) - this includes 0 or starts with 1-9 then digits. That's okay. Minor and patch same.
+
+So full regex: r'^(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}$'
+
+Test: '1.2.3' -> ok. '0.1.2' ok. '01.2.3' no because first part 01 has leading zero. '0.10.01' first part is 0 (ok), but second part 10 ok, third part 01 has leading zero -> invalid. The regex will reject third part because 01 not allowed. So fine.
+
+Thus final answer: r'^(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}$' 
+
+Wait that is not correct for patch: patch part is (0|[1-9][0-9]*)? Then patch part: . patch: must be same pattern. So patch part: \.(0|[1-9][0-9]*))? Then repeated? Actually (0|[1-9][0-9]*)? is for each. Then the three parts separated by . So: major part: (0|[1-9][0-9]*). Then . minor: (0|[1-9][0-9]*)? then . patch: (0|[1-9][0-9]*). But need exactly one dot between major and minor and between minor and patch? Actually major.minor.patch is three parts separated by two dots. So regex: ^ (major part) (\. minor part) (\. patch part) $ with two . between parts.
+
+So overall: ^ ( (0|[1-9][0-9]*)) (\. (0|[1-9][0-9]*)) \. (0|[1-9][0-9]*))? That's three parts. So: r'^(0|[1-9]\d*)(\.(0|[1-9]\d*)){2}$'
+
+Yes, because two dot pairs? Actually: (0|[1-9][0-9]*) for major. Then \. (0|[1-9][0-9]*) for minor. Then \. (0|[1-9][0-9]*) for patch. So total: ^ (0|[1-9][0-9]*) (\. (0|[1-9][0-9]*))? (\. (0|[1-9][0-9]*))? No that's wrong. Let's break:
+
+Major: (0|[1-9][0-9]*)
+Minor: (0|[1-9][0-9]*)
+Patch: (0|[1-9][0-9]*)
+
+So combined: ^ (Major part) \. (Minor part) \. (Patch part)$
+
+But regex doesn't allow variable number of dots? So we have: ^ (Major part) (\. Minor) (\. Patch)$? So: ^ (0|[1-9][0-9]*) (\. (0|[1-9][0-9]*)) (\. (0|[1-9][0-9]*)) $ but that's 3 parts.
+
+Thus: ^ (0|[1-9][0-9]*) (\. (0|[1-9][0-9]*)) (\. (0|[1-9][0-9]*)) $?
+
+But the minor and patch parts must also have same pattern. So: r'^(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*))(?:\.(0|[1-9][0-9]*))$' but that's redundant. Better: r'^((0|[1-9][0-9]*))\.((0|[1-9][0-9]*))\.((0|[1-9][0-9]*))$'? That's 3 groups of major/minor/patch.
+
+But we can simplify: r'^(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}$'? That uses two dots? No: if we have major part then a . then minor part then . then patch part, that is 3 dots? Actually major.minor.patch: one dot between major and minor, one between minor and patch. So regex: ^major_part \. minor_part \. patch_part$.
+
+Thus: major_part: (0|[1-9][0-9]*). minor_part: (0|[1-9][0-9]*). patch_part: (0|[1-9][0-9]*).
+
+So combined: r'^ (0|[1-9][0-9]*) \. (0|[1-9][0-9]*) \. (0|[1-9][0-9]*) $'
+
+But in regex: ^ (0|[1-9][0-9]*) (\. (0|[1-9][0-9]*)) (\. (0|[1-9][0-9]*)) $? That is three parts separated by two dots? No it's three groups: major part, minor part, patch part. So:
+
+r'^(0|[1-9]\d*)(\.(0|[1-9]\d*))(?:\. (0|[1-

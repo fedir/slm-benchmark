@@ -1,0 +1,39 @@
+{
+ "model": "gemma-mlx-terse",
+ "mode": "naked",
+ "seed": 42,
+ "question": "regex-time24",
+ "category": "regex",
+ "first_pass": true,
+ "final_pass": true,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "seed": 42,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 591,
+ "seconds_total": 13.1,
+ "attempts": [
+  {
+   "tokens": 591,
+   "seconds": 13.1,
+   "tps": 45.16,
+   "finish_reason": "stop",
+   "hidden_pass": true,
+   "hidden_detail": "regex '(?:[01]\\\\d|2[0-3]):(?:[0-5]\\\\d)'",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 1362
+  }
+ ]
+}

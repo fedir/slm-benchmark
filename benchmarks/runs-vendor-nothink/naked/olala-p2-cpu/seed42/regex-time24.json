@@ -1,0 +1,38 @@
+{
+ "model": "olala-p2-cpu",
+ "mode": "naked",
+ "seed": 42,
+ "question": "regex-time24",
+ "category": "regex",
+ "first_pass": false,
+ "final_pass": false,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.8,
+  "top_p": 0.9,
+  "top_k": 40,
+  "seed": 42,
+  "chat_template_kwargs": {},
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "reasoning_effort": "disabled",
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 2048,
+ "seconds_total": 24.9,
+ "attempts": [
+  {
+   "tokens": 2048,
+   "seconds": 24.9,
+   "tps": 82.14,
+   "finish_reason": "length",
+   "hidden_pass": false,
+   "hidden_detail": "invalid regex \"import re\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').fullmatch)\\nprint(re.compile(r'^([01][0-9]|2[0-3]):[0-5][0-\": unterminated character set at position 4086 (line 65, column 45)",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 0
+  }
+ ]
+}

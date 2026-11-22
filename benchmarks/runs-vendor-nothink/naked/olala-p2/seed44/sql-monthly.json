@@ -1,0 +1,38 @@
+{
+ "model": "olala-p2",
+ "mode": "naked",
+ "seed": 44,
+ "question": "sql-monthly",
+ "category": "sql",
+ "first_pass": false,
+ "final_pass": false,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.8,
+  "top_p": 0.9,
+  "top_k": 40,
+  "seed": 44,
+  "chat_template_kwargs": {},
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "reasoning_effort": "disabled",
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 1662,
+ "seconds_total": 17.2,
+ "attempts": [
+  {
+   "tokens": 1662,
+   "seconds": 17.2,
+   "tps": 96.82,
+   "finish_reason": "stop",
+   "hidden_pass": false,
+   "hidden_detail": "the query fails: OperationalError: no such function: year",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 0
+  }
+ ]
+}

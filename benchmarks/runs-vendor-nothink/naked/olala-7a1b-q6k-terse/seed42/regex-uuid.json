@@ -1,0 +1,38 @@
+{
+ "model": "olala-7a1b-q6k-terse",
+ "mode": "naked",
+ "seed": 42,
+ "question": "regex-uuid",
+ "category": "regex",
+ "first_pass": false,
+ "final_pass": false,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.8,
+  "top_p": 0.9,
+  "top_k": 40,
+  "seed": 42,
+  "chat_template_kwargs": {},
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "reasoning_effort": "disabled",
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 131,
+ "seconds_total": 1.6,
+ "attempts": [
+  {
+   "tokens": 131,
+   "seconds": 1.6,
+   "tps": 79.91,
+   "finish_reason": "stop",
+   "hidden_pass": false,
+   "hidden_detail": "regex \"re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')\"; wrong on ['123e4567-e89b-12d3-a456-426614174000', '00000000-0000-0000-0000-000000000000', 'ffffffff-ffff-ffff-ffff-ffffffffffff']",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 0
+  }
+ ]
+}

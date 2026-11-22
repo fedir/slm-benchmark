@@ -74,7 +74,7 @@ export-slides:
 
 # Extended suite: 40 tasks, seeds 42-46; harness (retry with feedback) then the no-feedback control arm. Takes many hours; run under systemd-inhibit.
 benchmark-extended:
-	systemd-inhibit --what=sleep:idle --who=benchmark --why=extended benchmarks/run_extended.sh
+	if command -v systemd-inhibit >/dev/null; then systemd-inhibit --what=sleep:idle --who=benchmark --why=extended benchmarks/run_extended.sh; else caffeinate -i benchmarks/run_extended.sh; fi
 
 benchmark-analysis:
 	python3 benchmarks/analysis.py

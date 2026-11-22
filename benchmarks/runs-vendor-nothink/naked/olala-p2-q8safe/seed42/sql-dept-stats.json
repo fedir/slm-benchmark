@@ -1,0 +1,38 @@
+{
+ "model": "olala-p2-q8safe",
+ "mode": "naked",
+ "seed": 42,
+ "question": "sql-dept-stats",
+ "category": "sql",
+ "first_pass": false,
+ "final_pass": false,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.8,
+  "top_p": 0.9,
+  "top_k": 40,
+  "seed": 42,
+  "chat_template_kwargs": {},
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "reasoning_effort": "disabled",
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 296,
+ "seconds_total": 3.5,
+ "attempts": [
+  {
+   "tokens": 296,
+   "seconds": 3.5,
+   "tps": 85.57,
+   "finish_reason": "stop",
+   "hidden_pass": false,
+   "hidden_detail": "the query fails: ProgrammingError: You can only execute one statement at a time.",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 0
+  }
+ ]
+}

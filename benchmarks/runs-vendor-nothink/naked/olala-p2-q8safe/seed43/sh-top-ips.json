@@ -1,0 +1,38 @@
+{
+ "model": "olala-p2-q8safe",
+ "mode": "naked",
+ "seed": 43,
+ "question": "sh-top-ips",
+ "category": "shell",
+ "first_pass": false,
+ "final_pass": false,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.8,
+  "top_p": 0.9,
+  "top_k": 40,
+  "seed": 43,
+  "chat_template_kwargs": {},
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "reasoning_effort": "disabled",
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 41,
+ "seconds_total": 0.8,
+ "attempts": [
+  {
+   "tokens": 41,
+   "seconds": 0.8,
+   "tps": 48.5,
+   "finish_reason": "stop",
+   "hidden_pass": false,
+   "hidden_detail": "output ['1 10.0.0.9', '2 10.0.0.1', '2 10.0.0.3', '3 10.0.0.2'], expected ['3 10.0.0.2', '2 10.0.0.1', '2 10.0.0.3']",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 0
+  }
+ ]
+}

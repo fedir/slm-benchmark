@@ -1,0 +1,38 @@
+{
+ "model": "olala-p2-q8safe",
+ "mode": "naked",
+ "seed": 43,
+ "question": "regex-date",
+ "category": "regex",
+ "first_pass": false,
+ "final_pass": false,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.8,
+  "top_p": 0.9,
+  "top_k": 40,
+  "seed": 43,
+  "chat_template_kwargs": {},
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "reasoning_effort": "disabled",
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 2048,
+ "seconds_total": 22.2,
+ "attempts": [
+  {
+   "tokens": 2048,
+   "seconds": 22.2,
+   "tps": 92.14,
+   "finish_reason": "length",
+   "hidden_pass": false,
+   "hidden_detail": "invalid regex 'import re\\npattern = r\\'^\\\\d{4}-\\\\d{2}-\\\\d{2}$\\'\\nBut the requirement is to match dates in format YYYY-MM-DD where month is 01-12 and day is 01-31. Actually, that is more specific.\\n\\nWe want to match \"YYYY-MM-DD\" format and ensure month 01-12, day 01-31. So use:\\n\\n^[0-9]{4}-[0-9]{2}-[0-9]{2}$\\n\\nBut need month 01-12, day 01-31. So month must be between 01 and 12: [01]\\\\d{2} but then month can be 12 as well. Actually month is 01-12, so [01]? Wait: format is YYYY-MM-DD, so month is 0[1-9] or 01-09, 10, 11, 12. So month is 0[1-9] or 0? Actually need to be [0-9]? The month is two digits: 01 to 12, so the first digit can be 0, 1, or 2 (if month is 12)? But month is two digits: 01 to 12. So month must be between 01 and 12 inclusive. So month as two digits: \\\\d{1,2}? Actually must be two digits: 01-12: So the first digit can be 0,1,2 but with second digit 1-2? Not exactly: 01-09 are okay, 10-12 are okay. So month is [01]? Wait: month 01: first digit 0, second 1. Month 12: first digit 1, second 2. Month 09: first digit 0, second 9. So month can be 0[1-9]? Actually no, months are only up to 12: So first digit can be 0 or 1? Wait, no: for month 01, the first digit is 0; month 02 is 02; month 03 is 03; ... month 12 is 12. So month is 0[1-9] is not correct, because 03 is okay. So month is 0[1-9] or [1-9]? Actually month can be 01 to 09: two digits: first digit is 0, second is 1-9. That\\'s okay: 0[1-9] yields 01 to 09. Month 10, 11, 12: first digit 1, second digit 0,1,2. So month is 0[1-9] or 1[0-2]? That\\'s not simple: month = [0-9][0-9] but month must be 01-12. So month = \\\\d{2} and month is between 01 and 12: month = [01]\\\\d{2}? No: 01? That would be 01, 02,... 09: but month 10 would be 10? Actually month 10 is \\'10\\' (10 in two digits). So month can be 0[1-9] (for 01-09) or 1[0-9] (for 10-12). So month = (0[1-9]|1[0-9]|12)? That\\'s messy.\\n\\nBetter: month is two digits and between 01 and 12. The regex for month is [01]? Actually we want month to be a two-digit number from 01 to 12 inclusive. So month is \\\\d{2} with condition that 1 <= month <= 12. But \\\\d{2} can be 00, 01, 02,...12, 13,... 99. So it doesn\\'t restrict month properly. So we need to restrict month to 01-12. So month must be between 1 and 12 inclusive. But two digits can be 01-12: first digit 0-1? Actually 01-09: first digit 0; 10-12: first digit 1; but 13-99 invalid. So month: first digit 0 or 1, but second digit 0-9? Actually we need to allow months 01 to 12. So month digits: first digit can be 0 (months 01-09) OR 1 (months 10-12). So regex: (0[1-9]|1[0-2])? Actually that would be month: 0[1-9] (01-09), 1[0-2] (10-12). But does that cover month 12? 1[0-2] covers 10,11,12: yes.\\n\\nSo month: [01]\\\\d? Actually simpler: month is [01]\\\\d? Actually that would be 01,02,...,09 for first digit 0 and second digit any? Not correct: month \\'00\\' not allowed. So month must be 01-09: 0[1-9]? And 10-12: 1[0-2]. So month: (?:0[1-9]|1[0-2]).\\n\\nDay: day 01-31 inclusive. Days are 1 to 31 but must be valid. But we are only checking range: day 01-31: day two digits? Actually day is one or two digits? In YYYY-MM-DD format, day can be 1-2 digits? Usually day is 01-29 etc, but we just want range 01-31. So day is 0[1-9]|[1-9] but 2 digits? The format expects day as two digits? Typically day is 01-31 with leading zero for single-digit day: So day is two digits: 01-31. So day is \\\\d{2}? But day 01-09: two digits with leading zero: 01 to 09: day: 0[1-9] (01-09). Days 10-31: 10-31: two digits: 10-31? That would be [1-9]? Actually day 10-31: for days from 10 to 31, second digit can be 0-1? Not exactly. Let\\'s break: day ranges: 01-31 => two digits from 01 to 31. So day regex: (0[1-9]|1[0-9]|2[0-9]|2[1-9]|2[2-9]|2[3-9]|2[4-9]|2[5-9]|2[6-9]|3[0-9])? Too many possibilities. Instead, we can just require day 1-31 as two digits: [0-9]{2} with month 01-12? Actually easier: Use re.fullmatch with pattern: ^\\\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$ maybe.\\n\\nBut we only need to match format and date range, not validity beyond range. So day can be 01-31: So day is 0[1-9] (01-09) OR 10-31 (10-31). So day: (0[1-9]|1[0-9])? Actually 0[1-9] gives 01-09. 1[0-9] gives 10-19. Then days 20-31: 2[0-9] -> 20-29. And 3[0-1] -> 30,31. So day: (0[1-9]|1[0-9]|2[0-9]|3[0-1])? That covers 01-31.\\n\\nSo pattern:\\n\\n^\\\\d{4}-(0[1-9]|1[0-9]|2[0-9]|3[0-1])-(0[1-9]|1[0-9]|2[0-9]|3[0-9]|4[0-9]|5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[0-9])$? Actually month also 01-12: month: (0[1-9]|1[0-9]|? Actually months 01-12: month: (0[1-9]|1[0-2])? Or month is: [01]? Wait. Month is YYYY-MM-DD. So month is 01-12. So month: [01][0-9]? Actually month is first two digits after': nothing to repeat at position 4368 (line 21, column 110)",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 0
+  }
+ ]
+}

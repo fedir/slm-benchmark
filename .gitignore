@@ -9,5 +9,3 @@ local.conf
 # slides and slide theme (kept locally)
 slidev/
 theme-sample.odp
-
-ARTICLE*

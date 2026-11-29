@@ -1,0 +1,40 @@
+{
+ "model": "bonsai25-mlx-mtp-p2",
+ "mode": "naked",
+ "seed": 44,
+ "question": "kubectl-exec",
+ "category": "kubectl",
+ "first_pass": true,
+ "final_pass": true,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "seed": 44,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "min_p": 0.0,
+  "presence_penalty": 1.5,
+  "presence_context_size": 64,
+  "repetition_penalty": 1.0,
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 21,
+ "seconds_total": 1.5,
+ "attempts": [
+  {
+   "tokens": 21,
+   "seconds": 1.5,
+   "tps": 13.79,
+   "finish_reason": "stop",
+   "hidden_pass": true,
+   "hidden_detail": "all parts present",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 0
+  }
+ ]
+}

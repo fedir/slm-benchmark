@@ -739,5 +739,47 @@
   "rawprompt": {
    "suffix": "<think>\n\n</think>\n\n"
   }
+ },
+ "bonsai25-mlx-p2": {
+  "sampling": {
+   "vendor-nothink": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "presence_context_size": 64,
+    "repetition_penalty": 1.0,
+    "max_tokens": 2048
+   }
+  },
+  "system": "Reply with exactly one code block and nothing else. Shortest correct code. No prose, comments, docstrings, type hints, tests or examples.",
+  "inprocess": {
+   "pack": "{MODELS_DIR}/prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit",
+   "mtp": false,
+   "block": 2,
+   "stats_file": "benchmarks/runs-vendor-nothink/naked/bonsai25-mlx-p2/gen_stats.jsonl"
+  }
+ },
+ "bonsai25-mlx-mtp-p2": {
+  "sampling": {
+   "vendor-nothink": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "presence_context_size": 64,
+    "repetition_penalty": 1.0,
+    "max_tokens": 2048
+   }
+  },
+  "system": "Reply with exactly one code block and nothing else. Shortest correct code. No prose, comments, docstrings, type hints, tests or examples.",
+  "inprocess": {
+   "pack": "{MODELS_DIR}/prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit",
+   "mtp": true,
+   "block": 2,
+   "stats_file": "benchmarks/runs-vendor-nothink/naked/bonsai25-mlx-mtp-p2/gen_stats.jsonl"
+  }
  }
 }

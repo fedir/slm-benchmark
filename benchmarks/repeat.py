@@ -255,6 +255,8 @@ class ExternalServer:
 
 def start_server(spec):
     global SYSTEM, EXTERNAL_MODEL, RAW, RAWP; SYSTEM = spec.get("system"); RAW = spec.get("raw"); RAWP = spec.get("rawprompt")
+    if spec.get("inprocess"):
+        return InProcServer(spec["inprocess"])
     ext = spec.get("external")
     if ext:
         base.PORT = ext["port"]; EXTERNAL_MODEL = ext["model"]
@@ -303,7 +305,59 @@ def ask_rawprompt(messages, seed):
     c = d["choices"][0]
     return c["text"], d["usage"]["completion_tokens"], time.time() - t0, c["finish_reason"], 0
 
+INPROC = None  # set by InProcServer: PrismML's MLX loader running inside this process (needs the venv python)
+
+class InProcServer:
+    """models.json "inprocess": {"pack": dir, "mtp": bool, "block": n, "stats_file": path}. Loads the pack with the loader shipped in
+    <pack>/runtime and, if mtp is true, the optional MTP draft head (speculative decoding, same output distribution)."""
+    def __init__(self, cfg):
+        global INPROC
+        from pathlib import Path
+        pack = Path(os.path.expanduser(base.expand(cfg["pack"])))
+        sys.path.insert(0, str(pack / "runtime"))
+        import mlx.core as mx
+        from mlx_vlm import generate
+        from vision_artifact import load_vl_model
+        from mtp_artifact import load_mtp_head
+        self.mx, self.generate = mx, generate
+        self.model, self.processor, self.config = load_vl_model(pack)
+        self.draft = load_mtp_head(self.model, pack / "mtp/mtp-v2-head.safetensors") if cfg.get("mtp") else None
+        self.block = cfg.get("block", 2)
+        self.cnt = {"rounds": 0, "drafted": 0, "accepted": 0}
+        if self.draft is not None:      # count draft tokens by wrapping the engine's acceptance step (in memory only, no file edited)
+            import mlx_vlm.speculative.mtp as mtpmod
+            orig, cnt = mtpmod._mtp_acceptance_walk, self.cnt
+            def counted(lm, verify, draft_tokens, sampler, budget, *a, **k):
+                acc, new = orig(lm, verify, draft_tokens, sampler, budget, *a, **k)
+                cnt["rounds"] += 1; cnt["drafted"] += int(draft_tokens.shape[1]); cnt["accepted"] += int(acc)
+                return acc, new
+            mtpmod._mtp_acceptance_walk = counted
+        self.tok = getattr(self.processor, "tokenizer", self.processor)
+        self.stats = os.path.join(base.ROOT, cfg["stats_file"]) if cfg.get("stats_file") else None
+        INPROC = self
+    def terminate(self):
+        global INPROC; INPROC = None
+    def wait(self): pass
+
+def ask_inproc(messages, seed):
+    s, p = INPROC, {**base.PARAMS, **SAMPLE}
+    prompt = s.tok.apply_chat_template(messages, add_generation_prompt=True, tokenize=False, enable_thinking=False)
+    kw = {k: p[k] for k in ("temperature", "top_p", "top_k", "min_p", "presence_penalty", "presence_context_size", "repetition_penalty") if k in p}
+    if s.draft is not None: kw.update(draft_model=s.draft, draft_kind="mtp", draft_block_size=s.block)
+    for k in s.cnt: s.cnt[k] = 0
+    t0 = time.time()
+    r = s.generate(s.model, s.processor, prompt, max_tokens=p["max_tokens"], seed=seed, verbose=False, **kw)
+    dt = time.time() - t0
+    n = r.generation_tokens
+    if s.stats:
+        os.makedirs(os.path.dirname(s.stats), exist_ok=True)
+        with open(s.stats, "a") as f:
+            f.write(json.dumps({"seed": seed, "tokens": n, "wall_s": round(dt, 3), "gen_tps": round(r.generation_tps, 2),
+                                "prompt_tps": round(r.prompt_tps, 2), "peak_gb": round(r.peak_memory, 2), **s.cnt}) + "\n")
+    return r.text, n, dt, "length" if n >= p["max_tokens"] else "stop", 0
+
 def ask(messages, seed):
+    if INPROC: return ask_inproc(messages, seed)
     if RAWP: return ask_rawprompt(messages, seed)
     if RAW: return ask_raw(messages, seed)
     t0 = time.time()

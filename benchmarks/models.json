@@ -695,5 +695,49 @@
    "grammar": "root ::= \"```\" [a-z]* \"\\n\" [^`]+ \"```\"",
    "prefill": "<|channel_start|>final<|content|>"
   }
+ },
+ "bonsai-p2": {
+  "external": {
+   "port": 1234,
+   "model": "ternary-bonsai-2-9b-mlx"
+  },
+  "sampling": {
+   "vendor-nothink": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "presence_context_size": 64,
+    "repetition_penalty": 1.0,
+    "max_tokens": 2048
+   }
+  },
+  "system": "Reply with exactly one code block and nothing else. Shortest correct code. No prose, comments, docstrings, type hints, tests or examples.",
+  "rawprompt": {
+   "suffix": "<think>\n\n</think>\n\n"
+  }
+ },
+ "bonsai25-p2": {
+  "external": {
+   "port": 1234,
+   "model": "ternary-bonsai-2.5-27b-mlx"
+  },
+  "sampling": {
+   "vendor-nothink": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "presence_context_size": 64,
+    "repetition_penalty": 1.0,
+    "max_tokens": 2048
+   }
+  },
+  "system": "Reply with exactly one code block and nothing else. Shortest correct code. No prose, comments, docstrings, type hints, tests or examples.",
+  "rawprompt": {
+   "suffix": "<think>\n\n</think>\n\n"
+  }
  }
 }

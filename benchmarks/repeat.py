@@ -254,7 +254,7 @@ class ExternalServer:
     def wait(self): pass
 
 def start_server(spec):
-    global SYSTEM, EXTERNAL_MODEL, RAW; SYSTEM = spec.get("system"); RAW = spec.get("raw")
+    global SYSTEM, EXTERNAL_MODEL, RAW, RAWP; SYSTEM = spec.get("system"); RAW = spec.get("raw"); RAWP = spec.get("rawprompt")
     ext = spec.get("external")
     if ext:
         base.PORT = ext["port"]; EXTERNAL_MODEL = ext["model"]
@@ -292,7 +292,19 @@ def ask_raw(messages, seed):
     d = base.post_path("/completion", body)
     return d["content"], d["tokens_predicted"], time.time() - t0, "length" if d.get("stop_type") == "limit" else "stop", 0
 
+RAWP = None  # models.json "rawprompt": {"suffix": text}: render ChatML ourselves, end with `suffix`, call /v1/completions (server ignores thinking switches)
+
+def ask_rawprompt(messages, seed):
+    """For servers that ignore every thinking switch (Bonsai in LM Studio): the prompt ends with an empty closed think block."""
+    t0 = time.time()
+    p = {k: v for k, v in {**base.PARAMS, **SAMPLE}.items() if k not in ("chat_template_kwargs", "max_tokens", "seed")}
+    prompt = "".join(f"<|im_start|>{m['role']}\n{m['content']}<|im_end|>\n" for m in messages) + "<|im_start|>assistant\n" + RAWP["suffix"]
+    d = base.post_path("/v1/completions", {"model": EXTERNAL_MODEL, "prompt": prompt, "max_tokens": {**base.PARAMS, **SAMPLE}["max_tokens"], "seed": seed, **p})
+    c = d["choices"][0]
+    return c["text"], d["usage"]["completion_tokens"], time.time() - t0, c["finish_reason"], 0
+
 def ask(messages, seed):
+    if RAWP: return ask_rawprompt(messages, seed)
     if RAW: return ask_raw(messages, seed)
     t0 = time.time()
     d = base.post({"messages": messages, **base.PARAMS, **SAMPLE, "seed": seed, "cache_prompt": False, **({"model": EXTERNAL_MODEL} if EXTERNAL_MODEL else {})})

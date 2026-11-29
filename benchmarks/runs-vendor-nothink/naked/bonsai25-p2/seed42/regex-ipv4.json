@@ -1,0 +1,40 @@
+{
+ "model": "bonsai25-p2",
+ "mode": "naked",
+ "seed": 42,
+ "question": "regex-ipv4",
+ "category": "regex",
+ "first_pass": true,
+ "final_pass": true,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "seed": 42,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "min_p": 0.0,
+  "presence_penalty": 1.5,
+  "presence_context_size": 64,
+  "repetition_penalty": 1.0,
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 159,
+ "seconds_total": 8.9,
+ "attempts": [
+  {
+   "tokens": 159,
+   "seconds": 8.9,
+   "tps": 17.87,
+   "finish_reason": "stop",
+   "hidden_pass": true,
+   "hidden_detail": "regex '(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\\\.(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\\\.(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\\\.(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])'",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 0
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "model": "bonsai-p2",
+ "mode": "naked",
+ "seed": 44,
+ "question": "sql-no-orders",
+ "category": "sql",
+ "first_pass": true,
+ "final_pass": true,
+ "retried": false,
+ "sampling": {
+  "max_tokens": 2048,
+  "temperature": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "seed": 44,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "min_p": 0.0,
+  "presence_penalty": 1.5,
+  "presence_context_size": 64,
+  "repetition_penalty": 1.0,
+  "profile": "vendor-nothink"
+ },
+ "tokens_total": 25,
+ "seconds_total": 0.8,
+ "attempts": [
+  {
+   "tokens": 25,
+   "seconds": 0.8,
+   "tps": 32.92,
+   "finish_reason": "stop",
+   "hidden_pass": true,
+   "hidden_detail": "rows match",
+   "verifier_pass": null,
+   "verifier_feedback": "",
+   "reasoning_chars": 0
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+# bonsai25-p2 / regex-time24 / seed 43 / naked
+
+## Prompt
+
+Write a single regular expression (Python `re` syntax, to be used with re.fullmatch) that matches a 24-hour clock time `HH:MM` with two-digit hours 00-23 and two-digit minutes 00-59. Reply with ONLY the regex in a code block, no explanation.
+
+## Attempt 1: PASS (hidden: regex '^(?:[01]\\d|2[0-3]):[0-5]\\d$')
+
+- 27 tokens in 2.4s, finish: stop
+
+```regex
+^(?:[01]\d|2[0-3]):[0-5]\d$
+```
